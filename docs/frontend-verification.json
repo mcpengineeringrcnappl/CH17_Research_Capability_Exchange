@@ -5,7 +5,7 @@
   "source": "frontend/",
   "image": "mcp-ch17-companion-frontend:local",
   "source_sha256": "c6b822701412529cf3979f79d095ee72529684a0a1fda89df7cc7d9fa7d6f998",
-  "source_fingerprint_recorded_at": "2026-11-11T03:31:56.378Z",
+  "source_fingerprint_recorded_at": "2026-11-11T04:14:06.394Z",
   "production_build": "passed",
   "browser_checks": 18,
   "verification_source": "verification.json",

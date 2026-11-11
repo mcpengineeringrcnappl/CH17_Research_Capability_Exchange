@@ -5,3 +5,4 @@
 **/dist/
 **/test-results/
 .DS_Store
+docs/verification-failure.txt
