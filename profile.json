@@ -1,0 +1,180 @@
+{
+  "chapter": 17,
+  "title": "Research Capability Exchange",
+  "concept": "Capability Discovery, Negotiation and Dynamic Tool Selection",
+  "domain": "Pharmaceutical R&D",
+  "policy": "Discovery must be authenticated and filtered by entitlement dynamically discovered tools are untrusted until policy-checked.",
+  "entities": [
+    "Study",
+    "assay",
+    "compound",
+    "capability descriptor",
+    "schema version"
+  ],
+  "capabilities": [
+    {
+      "name": "capability_catalogue",
+      "description": "Discover only the fixed research capabilities permitted by the selected study entitlement.",
+      "server": "primary",
+      "output_model": "CapabilityCatalogueResult",
+      "parameter_schema": {"type": "object", "properties": {"required_entitlement": {"type": "string", "default": "assay.read", "enum": ["assay.read", "compound.read", "restricted.write", "all"]}}, "additionalProperties": false},
+      "example_parameters": {"required_entitlement": "assay.read"}
+    },
+    {
+      "name": "schema_introspection",
+      "description": "Return the exact input schema only when the selected study grants the capability's entitlement.",
+      "server": "primary",
+      "output_model": "SchemaIntrospectionResult",
+      "parameter_schema": {"type": "object", "properties": {"capability": {"type": "string", "default": "assay_search", "enum": ["assay_search", "compound_metadata"]}}, "additionalProperties": false},
+      "example_parameters": {"capability": "assay_search"}
+    },
+    {
+      "name": "assay_search",
+      "description": "Search the selected synthetic study for an assay identifier under assay.read entitlement.",
+      "server": "primary",
+      "required_entitlement": "assay.read",
+      "output_model": "AssaySearchResult",
+      "parameter_schema": {"type": "object", "properties": {"query": {"type": "string", "default": "ASSAY-DEMO", "minLength": 1, "maxLength": 128}}, "additionalProperties": false},
+      "example_parameters": {"query": "ASSAY-DEMO"}
+    },
+    {
+      "name": "compound_metadata",
+      "description": "Retrieve the selected synthetic compound metadata under compound.read entitlement.",
+      "server": "primary",
+      "required_entitlement": "compound.read",
+      "output_model": "CompoundMetadataResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": true,
+  "workflow": "research-review",
+  "records": [
+    {
+      "id": "e6d1b0ef-7a03-47d8-9f85-a5a147727076",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Study / synthetic alpha",
+      "kind": "Study",
+      "data": {
+        "study": "Synthetic assay study",
+        "assay": "ASSAY-DEMO",
+        "compound": "CMP-DEMO",
+        "entitlements": [
+          "assay.read",
+          "compound.read"
+        ]
+      }
+    },
+    {
+      "id": "15c7d21f-68ed-4a39-b958-fb8c3c031b67",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Study / synthetic beta",
+      "kind": "Study",
+      "data": {
+        "study": "Synthetic assay study",
+        "assay": "ASSAY-DEMO",
+        "compound": "CMP-DEMO",
+        "entitlements": [
+          "assay.read",
+          "compound.read"
+        ]
+      }
+    },
+    {
+      "id": "2a937804-e680-40b3-8ef8-5648e9121a9e",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Study / synthetic alpha",
+      "kind": "Study",
+      "data": {
+        "study": "Synthetic assay study",
+        "assay": "ASSAY-DEMO",
+        "compound": "CMP-DEMO",
+        "entitlements": [
+          "assay.read",
+          "compound.read"
+        ]
+      }
+    },
+    {
+      "id": "ee7ec69e-8e06-48fa-a438-29ff9f06a902",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Study / synthetic beta",
+      "kind": "Study",
+      "data": {
+        "study": "Synthetic assay study",
+        "assay": "ASSAY-DEMO",
+        "compound": "CMP-DEMO",
+        "entitlements": [
+          "assay.read",
+          "compound.read"
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "required_entitlement": "assay.read",
+    "capability": "assay_search",
+    "query": "ASSAY-DEMO"
+  },
+  "denied_parameters": {
+    "required_entitlement": "restricted.write"
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "required_entitlement": {"type": "string", "default": "assay.read", "enum": ["assay.read", "compound.read", "restricted.write", "all"]},
+      "capability": {"type": "string", "default": "assay_search", "enum": ["assay_search", "compound_metadata"]},
+      "query": {"type": "string", "default": "ASSAY-DEMO", "minLength": 1, "maxLength": 128}
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "study": {
+        "type": "string"
+      },
+      "assay": {
+        "type": "string"
+      },
+      "compound": {
+        "type": "string"
+      },
+      "entitlements": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "study",
+      "assay",
+      "compound",
+      "entitlements"
+    ]
+  },
+  "ui_port": 5190,
+  "api_port": 8017,
+  "accent": "#9d4c32",
+  "personas": [
+    "Research scientist",
+    "data steward",
+    "platform administrator"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

@@ -1,0 +1,15 @@
+
+> mcp-ch17-research-capability-exchange@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-2lV7nD
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 77ms
+ ✓ src/learning.test.tsx (10 tests) 201ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  02:35:04
+   Duration  774ms (environment 44%, tests 23%, transform 14%, setup 11%, import 8%)
+
